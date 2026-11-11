@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>타이베이 2박 3일 · 12/18–12/20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c8322a; --red-d:#9e2219; --gold:#d9a441; --ink:#231d1a; --sub:#6f6460;
+  --bg:#f7f1ea; --card:#fffdf9; --line:#eadfd3; --tea:#3e6b5a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.wrap{max-width:520px;margin:0 auto}
+/* hero */
+.hero{background:linear-gradient(160deg,#b72a22 0%,#8d1c15 100%);color:#fff;
+  padding:calc(28px + env(safe-area-inset-top)) 22px 26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-30px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,210,120,.45),rgba(255,210,120,0) 70%)}
+.lantern{position:absolute;right:26px;top:calc(22px + env(safe-area-inset-top));width:46px}
+.kicker{font-size:12px;letter-spacing:.18em;opacity:.85;font-weight:500}
+.hero h1{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:900;margin:6px 0 4px;line-height:1.2}
+.hero p{font-size:14px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:99px}
+/* info cards */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.box h4{font-size:11px;color:var(--sub);font-weight:500;letter-spacing:.05em;margin-bottom:4px}
+.box b{font-size:14px;display:block}
+.box small{font-size:12px;color:var(--sub);display:block}
+.box.full{grid-column:1/-1}
+/* sections */
+section{padding:26px 16px 4px;scroll-margin-top:8px}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.sec-h h2{font-family:"Noto Serif KR",serif;font-size:22px;font-weight:900}
+.sec-h span{font-size:12px;color:var(--sub)}
+/* day tabs */
+.tabs{display:flex;gap:6px;margin-bottom:14px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;font:inherit;
+  font-size:13px;color:var(--ink);cursor:pointer;text-align:center;line-height:1.3}
+.tab b{display:block;font-size:15px}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.day{display:none}.day.on{display:block}
+.day-title{font-size:13px;color:var(--red);font-weight:700;margin:2px 0 12px 2px}
+/* timeline */
+.tl{position:relative;padding-left:18px}
+.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;margin-bottom:12px}
+.ev:before{content:"";position:absolute;left:-18px;top:16px;width:12px;height:12px;border-radius:50%;
+  background:var(--card);border:3px solid var(--red)}
+.ev.move:before{border-color:#b9aca2;width:8px;height:8px;left:-16px;top:18px}
+.ev.move .card{background:transparent;border:1px dashed var(--line);padding:8px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.time{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.02em}
+.ev.move .time{color:var(--sub)}
+.ttl{font-size:16px;font-weight:700;margin:2px 0}
+.desc{font-size:13px;color:var(--sub)}
+.desc + .desc{margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#f3e6da;color:#7a4a2e}
+.tag.g{background:#e3efe9;color:var(--tea)}
+.tag.r{background:#fbe3e0;color:var(--red-d)}
+/* map link */
+.mp{display:inline-flex;align-items:center;gap:3px;color:var(--red-d);font-weight:700;text-decoration:none;
+  border-bottom:1.5px solid rgba(200,50,42,.35)}
+.mp:after{content:"";width:12px;height:12px;flex:none;background:no-repeat center/contain
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c8322a'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E")}
+.alt{margin-top:8px;font-size:12.5px;background:#faf4ec;border-radius:10px;padding:8px 10px;color:var(--sub)}
+.alt b{color:var(--ink)}
+/* lists */
+.grp{margin-bottom:18px}
+.grp h3{font-size:14px;font-weight:700;margin:0 0 8px 2px;color:var(--red-d)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.item .nm{font-size:15px}
+.item .nm .loc{font-size:11px;color:var(--sub);font-weight:400;margin-left:4px}
+.item p{font-size:12.5px;color:var(--sub);margin-top:2px}
+.star{font-size:10px;font-weight:700;color:#fff;background:var(--gold);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3e9de;font-size:12px;color:var(--sub);font-weight:500}
+td.n{white-space:nowrap;font-weight:700}
+tr:last-child td{border-bottom:0}
+.tip{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.tip b{display:block;font-size:14px;margin-bottom:2px}
+.foot{font-size:11px;color:var(--sub);text-align:center;padding:24px 16px 8px}
+/* bottom nav */
+nav.bn{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav.bn .in{max-width:520px;margin:0 auto;display:flex}
+nav.bn a{flex:1;text-align:center;text-decoration:none;font-size:11px;color:var(--sub);padding:4px 0}
+nav.bn a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <svg class="lantern" viewBox="0 0 60 90" aria-hidden="true">
+    <line x1="30" y1="0" x2="30" y2="12" stroke="#ffd98a" stroke-width="2"/>
+    <rect x="20" y="10" width="20" height="6" rx="2" fill="#ffd98a"/>
+    <ellipse cx="30" cy="44" rx="24" ry="28" fill="#ff5b3c" stroke="#ffd98a" stroke-width="2"/>
+    <path d="M30 16v56M16 22c-6 14-6 30 0 44M44 22c6 14 6 30 0 44" stroke="#ffd98a" stroke-width="1.2" fill="none" opacity=".7"/>
+    <rect x="20" y="70" width="20" height="6" rx="2" fill="#ffd98a"/>
+    <path d="M26 76v12M30 76v14M34 76v12" stroke="#ffd98a" stroke-width="1.5"/>
+  </svg>
+  <div class="kicker">TAIPEI · 2026</div>
+  <h1>타이베이<br>2박 3일</h1>
+  <p>12월 18일(금) – 20일(일) · 50대 남자 넷</p>
+  <div class="chips">
+    <span class="chip">🥟 딘타이펑</span><span class="chip">🏛 고궁박물관</span>
+    <span class="chip">🏮 스펀·지우펀</span><span class="chip">🍜 우육면 투어</span><span class="chip">🥃 카발란</span>
+  </div>
+</header>
+
+<div class="info">
+  <div class="box"><h4>가는 편 · 아시아나</h4><b>12/18 08:00 → 09:50</b><small>인천 → 타오위안</small></div>
+  <div class="box"><h4>오는 편 · 아시아나</h4><b>12/20 17:05 → 20:30</b><small>타오위안 → 인천</small></div>
+  <div class="box full"><h4>숙소 · 2박 트윈 · 조식 포함</h4>
+    <b><a class="mp" data-q="amba Taipei Ximending 西門町意舍">암바 타이베이 시먼딩</a></b>
+    <small>시먼딩 중심 · 평점 9.2 · 체크인 15:00 전에도 짐 보관 가능</small></div>
+  <div class="box full"><h4>예약 · 비용</h4>
+    <small>항공 63만 (참좋은여행) · 숙소 52만 (2박/트윈·조식)</small></div>
+</div>
+
+<!-- ================= 일정 ================= -->
+<section id="plan">
+  <div class="sec-h"><h2>일정</h2><span>장소 이름을 누르면 구글 지도가 열려요</span></div>
+  <div class="tabs">
+    <button class="tab on" data-d="1"><b>DAY 1</b>12/18 금</button>
+    <button class="tab" data-d="2"><b>DAY 2</b>12/19 토</button>
+    <button class="tab" data-d="3"><b>DAY 3</b>12/20 일</button>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day on" id="d1">
+    <div class="day-title">우육면 → 고궁박물관 → 신예 → 발마사지</div>
+    <div class="tl">
+      <div class="ev"><div class="card"><div class="time">08:00 – 09:50</div>
+        <div class="ttl">인천 출발 → <a class="mp" data-q="桃園國際機場">타오위안 공항</a></div>
+        <div class="desc">입국심사 후 이지카드(悠遊卡) 구매·충전</div></div></div>
+      <div class="ev move"><div class="card"><div class="time">10:40 – 11:30</div>
+        <div class="desc">공항철도 직달차(보라색) → <a class="mp" data-q="台北車站">타이베이역</a> 약 40분 → MRT 블루라인 1정거장 시먼역, 4인이면 택시도 편함</div></div></div>
+      <div class="ev"><div class="card"><div class="time">11:30</div>
+        <div class="ttl"><a class="mp" data-q="amba Taipei Ximending 西門町意舍">호텔</a> 짐 맡기기</div></div></div>
+      <div class="ev"><div class="card"><div class="time">12:00</div>
+        <div class="ttl"><a class="mp" data-q="阿宗麵線 西門町">아종면선 阿宗麵線</a></div>
+        <div class="desc">곱창 국수, 서서 먹는 맛집. 한 컵씩 가볍게 맛보기</div>
+        <div class="tags"><span class="tag">호텔 도보 5분</span><span class="tag">곱창국수</span></div></div></div>
+      <div class="ev"><div class="card"><div class="time">12:30</div>
+        <div class="ttl"><a class="mp" data-q="牛店精燉牛肉麵 台北">니우디엔 牛店</a> 점심</div>
+        <div class="desc">우육면 전문점, 미쉐린 3년 연속 선정. 시먼딩 안이라 동선 최적</div>
+        <div class="tags"><span class="tag r">미쉐린</span><span class="tag">우육면</span></div>
+        <div class="alt"><b>융캉우육면</b>은 동선상 DAY 3 융캉제 일정으로 옮겼어요</div></div></div>
+      <div class="ev move"><div class="card"><div class="time">13:30</div>
+        <div class="desc">택시로 고궁박물관 이동 (8.8km, 약 25분)</div></div></div>
+      <div class="ev"><div class="card"><div class="time">14:00 – 17:00</div>
+        <div class="ttl"><a class="mp" data-q="國立故宮博物院">국립고궁박물관</a></div>
+        <div class="desc">취옥백채(배추 옥), 육형석(돼지고기 돌) 필수. 한국어 오디오가이드 대여</div>
+        <div class="desc">운영 화~일 09:00–17:00 (월 휴관) · 약 3시간 소요</div>
+        <div class="tags"><span class="tag g">입장권 사전 구매 추천</span></div></div></div>
+      <div class="ev move"><div class="card"><div class="time">17:15</div>
+        <div class="desc">택시로 중산구 이동 (약 20분)</div></div></div>
+      <div class="ev"><div class="card"><div class="time">18:00</div>
+        <div class="ttl"><a class="mp" data-q="欣葉台菜 創始店 台北 雙城街">신예 본점 欣葉台菜</a> 저녁</div>
+        <div class="desc">대만 전통 가정식 미쉐린. 금요일 저녁이라 예약 필수</div>
+        <div class="desc">추천: 고구마죽(地瓜稀飯), 차이푸단(무말랭이 계란전), 삼배계, 굴전</div>
+        <div class="tags"><span class="tag r">미쉐린</span><span class="tag g">예약 필수</span></div></div></div>
+      <div class="ev"><div class="card"><div class="time">20:00</div>
+        <div class="ttl">발마사지 · 중산</div>
+        <div class="desc"><a class="mp" data-q="沐禾軒足體養生會館 台北">沐禾軒</a> 발 50분+상반신 40분 5만 (클룩) 또는 <a class="mp" data-q="北門Massage 台北 中山">北門Massage</a> 발 60분 3.7만 (인스타그램)</div>
+        <div class="tags"><span class="tag g">사전 예약</span></div></div></div>
+      <div class="ev"><div class="card"><div class="time">21:30</div>
+        <div class="ttl"><a class="mp" data-q="西門町 台北">시먼딩</a> 야시장 간식 · 체크인</div>
+        <div class="desc">MRT 중산역 → 시먼역 2정거장. 지파이(대왕 닭튀김), 버블티, 맥주 한잔</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day" id="d2">
+    <div class="day-title">대만식 조식 → 용산사 → 스펀·지우펀 택시투어</div>
+    <div class="tl">
+      <div class="ev"><div class="card"><div class="time">06:45</div>
+        <div class="ttl"><a class="mp" data-q="阜杭豆漿">푸항또우장 阜杭豆漿</a></div>
+        <div class="desc">타이베이에서 가장 유명한 조식집. 토요일은 대기가 길어 일찍 출발 (대기 15~90분)</div>
+        <div class="desc">또우장(두유)·요우티아오(튀긴 빵)·딴빙(계란전병)·후추 샤오빙, 메뉴당 2~4천원</div>
+        <div class="tags"><span class="tag">MRT 시먼 → 산다오쓰 2정거장</span></div>
+        <div class="alt"><b>대안:</b> 호텔 조식 (포함) 또는 <a class="mp" data-q="永和豆漿大王 台北">융허또우장 왕</a></div></div></div>
+      <div class="ev"><div class="card"><div class="time">09:00</div>
+        <div class="ttl"><a class="mp" data-q="艋舺龍山寺">용산사 龍山寺</a></div>
+        <div class="desc">타이베이에서 가장 오래된 사원. 오전에 가야 참배객 분위기가 살아 있음</div>
+        <div class="tags"><span class="tag">MRT 롱산쓰역</span></div></div></div>
+      <div class="ev"><div class="card"><div class="time">10:00</div>
+        <div class="ttl"><a class="mp" data-q="剝皮寮歷史街區">보피랴오 역사거리</a> 산책</div>
+        <div class="desc">용산사 바로 옆, 청나라 시대 붉은 벽돌 골목 (선택)</div></div></div>
+      <div class="ev"><div class="card"><div class="time">11:00</div>
+        <div class="ttl"><a class="mp" data-q="一甲子餐飲 台北 萬華">일갑자 一甲子</a> 이른 점심</div>
+        <div class="desc">동파육 덮밥, 미쉐린 빕구르망. 용산사에서 도보권</div>
+        <div class="tags"><span class="tag r">빕구르망</span><span class="tag">영업시간 사전 확인</span></div></div></div>
+      <div class="ev move"><div class="card"><div class="time">12:00</div>
+        <div class="desc">택시투어 호텔 픽업 · 남자 4명이면 <b>SUV·밴 차량</b> 선택 추천 (와그·클룩·마이리얼트립, 한국어 기사 가능)</div></div></div>
+      <div class="ev"><div class="card"><div class="time">13:15 – 14:45</div>
+        <div class="ttl"><a class="mp" data-q="十分老街">스펀 라오제</a> 천등 날리기</div>
+        <div class="desc">기찻길 위 천등 (단색 NT$200 / 4색 NT$250). 시간 되면 <a class="mp" data-q="十分瀑布">스펀 폭포</a>도</div></div></div>
+      <div class="ev"><div class="card"><div class="time">15:45 – 18:30</div>
+        <div class="ttl"><a class="mp" data-q="九份老街">지우펀 라오제</a></div>
+        <div class="desc">12월 일몰 17시경 → 홍등이 켜지는 시간까지 머물기. <a class="mp" data-q="阿妹茶樓 九份">아메이차루</a> 앞 계단이 대표 포토존</div>
+        <div class="desc">라오제 간식은 가볍게 (위위안 토란떡, 땅콩 아이스크림). 저녁은 시내에서</div>
+        <div class="tags"><span class="tag g">비 잦음 · 우산</span></div></div></div>
+      <div class="ev move"><div class="card"><div class="time">18:30 – 19:20</div>
+        <div class="desc">택시투어 차량으로 시내 복귀 → <b>라오허제에서 바로 하차</b> 요청 (지우펀에서 들어오는 길목이라 동선 손실 없음)</div></div></div>
+      <div class="ev"><div class="card"><div class="time">19:20 – 20:30 · 저녁</div>
+        <div class="ttl"><a class="mp" data-q="饒河街觀光夜市">라오허제 야시장 饒河街</a></div>
+        <div class="desc">입구의 <a class="mp" data-q="福州世祖胡椒餅 饒河">푸저우 후자오빙</a>(빕구르망 후추빵)부터 시작해, 600m 일자 골목에서 약돈갈비탕·굴전·꼬치에 맥주. 예약 없이 넷이 편하게 먹기 좋음</div>
+        <div class="tags"><span class="tag r">추천</span><span class="tag">야시장 저녁</span><span class="tag">MRT 그린라인 → 시먼 직행</span></div>
+        <div class="alt"><b>제대로 앉아서 먹고 싶다면 (대안)</b><br>
+          ① <a class="mp" data-q="點水樓 懷寧店">덴쉐이러우 화이닝점</a> · 19주름 샤오롱바오와 강남식 요리. 저녁 영업이 20시경까지라 지우펀에서 18:00 출발 + 19:00 예약 필수<br>
+          ② <a class="mp" data-q="大師兄銷魂麵舖 中山店">Master Spicy Noodle 중산점</a> · 토요일 21시까지, 마라 국물 우육면. 웨이팅 20~30분 각오</div></div></div>
+      <div class="ev move"><div class="card"><div class="time">20:30</div>
+        <div class="desc">MRT 쑹산역 → 시먼역 그린라인 한 번에 (약 25분)</div></div></div>
+      <div class="ev"><div class="card"><div class="time">21:00</div>
+        <div class="ttl"><a class="mp" data-q="真58%酒鋪 台北 萬華區內江街6號">REAL 58% 양주</a> 쇼핑</div>
+        <div class="desc">시먼딩 호텔에서 가까움 · 한국어 직원 · 시음 가능 · 현금 할인</div>
+        <div class="tags"><span class="tag">카발란 · 글렌리벳 13 CS</span><span class="tag g">마감시간 확인 · 늦으면 3일차 오전</span></div></div></div>
+      <div class="ev"><div class="card"><div class="time">21:45</div>
+        <div class="ttl"><a class="mp" data-q="皇家巴黎成都會館 台北">Royal Paris 皇家巴黎</a> 마사지</div>
+        <div class="desc">시먼딩 · 에센셜 오일 스파+발마사지 65분 4.5만 · 현금만</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day" id="d3">
+    <div class="day-title">중정기념당 → 딘타이펑 본점 → 융캉제 → 공항</div>
+    <div class="tl">
+      <div class="ev"><div class="card"><div class="time">08:00</div>
+        <div class="ttl">호텔 조식 · 체크아웃</div>
+        <div class="desc">짐은 호텔에 맡겨두기</div></div></div>
+      <div class="ev"><div class="card"><div class="time">09:30</div>
+        <div class="ttl"><a class="mp" data-q="中正紀念堂">중정기념당</a></div>
+        <div class="desc">정각마다 근위병 교대식. MRT 시먼 → 중정기념당 1정거장</div></div></div>
+      <div class="ev"><div class="card"><div class="time">10:30</div>
+        <div class="ttl"><a class="mp" data-q="鼎泰豐 信義店">딘타이펑 신의점 鼎泰豐</a></div>
+        <div class="desc">딤섬 본점. 오픈 시간 맞춰 도착해 번호표 받기 (주말 대기 김)</div>
+        <div class="desc">추천: 샤오롱바오, 새우 샤오마이, 새우볶음밥, 오이무침</div>
+        <div class="tags"><span class="tag r">필수</span><span class="tag">MRT 둥먼역</span></div></div></div>
+      <div class="ev"><div class="card"><div class="time">11:45</div>
+        <div class="ttl"><a class="mp" data-q="永康街 台北">융캉제</a> 산책 · <a class="mp" data-q="永康牛肉麵">융캉우육면</a> 2차</div>
+        <div class="desc">딘타이펑 바로 옆 골목. 배부르면 우육면 하나 시켜 나눠 먹기, 망고빙수도 이 골목</div></div></div>
+      <div class="ev move"><div class="card"><div class="time">13:00</div>
+        <div class="desc">MRT로 시먼 복귀 → 호텔에서 짐 찾기</div></div></div>
+      <div class="ev move"><div class="card"><div class="time">13:40 – 14:40</div>
+        <div class="desc"><a class="mp" data-q="台北車站 機場捷運">타이베이역 공항철도</a> 직달차 → 타오위안 공항 (약 40분). 4인 짐이 많으면 호텔에서 택시 (약 50분)</div></div></div>
+      <div class="ev"><div class="card"><div class="time">17:05 → 20:30</div>
+        <div class="ttl">타오위안 출발 → 인천 도착</div>
+        <div class="desc">출발 2시간 전 체크인. 남은 동전은 면세점에서 사용</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 맛집 ================= -->
+<section id="food">
+  <div class="sec-h"><h2>맛집</h2><span>일정 외 대안까지</span></div>
+  <div id="foodList"></div>
+</section>
+
+<!-- ================= 마사지 ================= -->
+<section id="massage">
+  <div class="sec-h"><h2>마사지</h2><span>대부분 4만~6만원</span></div>
+  <div id="massageList"></div>
+</section>
+
+<!-- ================= 쇼핑 ================= -->
+<section id="shop">
+  <div class="sec-h"><h2>양주 쇼핑</h2><span>현금 결제 시 추가 할인</span></div>
+  <div class="grp">
+    <div class="item"><div class="nm"><a class="mp" data-q="真58%酒鋪 台北 萬華區內江街6號">REAL 58% LIQUOR STORE</a><span class="loc">시먼딩 근처</span></div>
+      <p>한국인 직원 · 시음 가능 · 대기 없음 · 현금 할인</p></div>
+    <div class="item"><div class="nm"><a class="mp" data-q="佳品酒藏 台北">가품양주 佳品酒藏</a></div>
+      <p>한국인에게 유명 · 현금 추가 할인 · 대기 있을 수 있음</p></div>
+  </div>
+  <table>
+    <tr><th>추천 상품</th><th>현지가</th><th>한국 시세</th></tr>
+    <tr><td class="n">카발란 솔리스트<br>올로로소 셰리 CS</td><td>13~15만</td><td>30~38만</td></tr>
+    <tr><td class="n">글렌리벳 13년 CS<br><small style="font-weight:400;color:var(--sub)">대만 독점</small></td><td>9.5~10.8만</td><td>20~25만</td></tr>
+    <tr><td class="n">조니워커 블루 1L</td><td>14~15만</td><td>30만</td></tr>
+  </table>
+  <div class="tip" style="margin-top:10px"><b>🛃 면세 한도</b>1인당 술 2병 · 합계 2L · US$400 이하. 넘으면 자진신고 (자진신고 시 세금 감면)</div>
+</section>
+
+<!-- ================= 팁 ================= -->
+<section id="tips">
+  <div class="sec-h"><h2>여행 팁</h2></div>
+  <div class="tip"><b>🌦 12월 날씨</b>타이베이 15~20℃, 지우펀은 더 쌀쌀하고 비가 잦아요. 얇은 패딩·바람막이와 접이식 우산 챙기기</div>
+  <div class="tip"><b>💳 이지카드 悠遊卡</b>MRT·버스·편의점 결제 모두 가능. 공항에서 1인 1장, NT$500 정도 충전</div>
+  <div class="tip"><b>💵 현금</b>마사지(Royal Paris), 야시장, 양주 할인은 현금. 1인 NT$5,000~8,000 정도 환전 권장</div>
+  <div class="tip"><b>🚕 이동</b>4명이면 택시가 MRT와 비용 차이 거의 없음. Uber도 잘 잡혀요</div>
+  <div class="tip"><b>📅 미리 예약할 것</b>신예(금 18:00) · 택시투어(토 12:00 픽업, SUV/밴) · 발마사지(금 20:00) · 고궁박물관 입장권</div>
+</section>
+
+<div class="foot">장소 이름(빨간 글씨)을 누르면 구글 지도에서 열려요 · 영업시간은 방문 전 지도에서 한 번 더 확인</div>
+</div>
+
+<nav class="bn"><div class="in">
+  <a href="#plan"><i>🗓</i>일정</a>
+  <a href="#food"><i>🍜</i>맛집</a>
+  <a href="#massage"><i>💆</i>마사지</a>
+  <a href="#shop"><i>🥃</i>양주</a>
+  <a href="#tips"><i>💡</i>팁</a>
+</div></nav>
+
+<script>
+const FOOD = [
+  {h:"🥟 딤섬", items:[
+    ["딘타이펑 신의점","鼎泰豐 信義店","동먼","딤섬 본점 · DAY 3. 18주름 샤오롱바오의 원조, 새우볶음밥·오이무침이 함께 시키는 메뉴",true],
+    ["항주소롱탕포","杭州小籠湯包 台北","중정기념당","딘타이펑 하위호환, 가성비"],
+    ["덴쉐이러우 화이닝점","點水樓 懷寧店","타이베이역","딤섬 및 요리 전문. 19주름 샤오롱바오(7색 샤오롱바오가 간판)와 강남식 요리, 빕구르망 · DAY 2 저녁 대안"]]},
+  {h:"🍜 우육면", items:[
+    ["니우디엔","牛店精燉牛肉麵","시먼딩","미쉐린 3년 · DAY 1",true],
+    ["융캉우육면","永康牛肉麵","융캉제","50년 전통, 항상 웨이팅. 빨간 국물(홍샤오)은 칼칼, 하얀 국물(칭둔)은 설렁탕 느낌 · DAY 3"],
+    ["임동방우육면","林東芳牛肉麵","중산","한약재 향이 은은한 맑은 국물, 힘줄과 고기 반반(半筋半肉)이 대표. 테이블의 소기름 고추장을 조금씩 넣어 먹기 · 늦게까지 영업"],
+    ["유산동우육면","劉山東牛肉麵 台北","타이베이역","劉山東小吃店. 타이베이역 골목의 노포, 미쉐린 빕구르망. 두꺼운 면에 홍샤오·맑은 국물 중 선택"],
+    ["푸홍우육면","富宏牛肉麵","시먼딩","24시간 영업하는 저렴한 노포. 늦은 밤 해장용으로 좋음"],
+    ["Master Spicy Noodle","大師兄銷魂麵舖 中山店","중산","면과 국물이 따로 나오는 신식 우육면. 8시간 끓인 마라 국물 또는 맑은 국물, 오리선지 사이드 추천 · 토 21시까지"]]},
+  {h:"🍲 대만 전통 요리", items:[
+    ["신예 본점","欣葉台菜 創始店 雙城街","중산","미쉐린 · 상당히 유명 · DAY 1",true],
+    ["키키 레스토랑","KiKi餐廳 台北101","101 주변","사천식 대만 요리. 겉바속촉 두부튀김(老皮嫩肉)과 부추 다진고기 볶음(蒼蠅頭)이 시그니처"]]},
+  {h:"🍚 이색 식당", items:[
+    ["일갑자 Sixty Years of Dining","一甲子餐飲 萬華","시먼·용산사","동파육 덮밥 · 빕구르망 · DAY 2"],
+    ["아종면선","阿宗麵線 西門町","시먼딩","곱창국수 · DAY 1"]]},
+  {h:"🥛 대만 조식", items:[
+    ["푸항또우장","阜杭豆漿","중정구","가장 유명 · 대기 15~90분 · DAY 2",true],
+    ["융허또우장 왕","永和豆漿大王 台北","다안","24시간 영업하는 두유 조식 노포. 푸항또우장 대기가 길 때 대안"],
+    ["Xi Ke Lai Breakfast","xi ke lai breakfast restaurant Taipei","","후추국수"]]},
+  {h:"🏮 야시장", items:[
+    ["시먼딩 야시장","西門町","시먼딩","숙소 앞 보행자 거리. 대왕 닭튀김(지파이), 버블티, 길거리 간식 · DAY 1"],
+    ["라오허제 야시장","饒河街觀光夜市","쑹산","600m 일자 골목이라 걷기 편함. 입구 후추빵(胡椒餅, 빕구르망)과 약돈갈비탕이 명물 · DAY 2 저녁",true],
+    ["스린 야시장","士林夜市","스린","타이베이 최대 규모. 지하 푸드코트와 대왕 닭튀김 원조집이 있지만 인파가 많음"]]}
+];
+const MASSAGE = [
+  ["재춘관 마사지","再春館 台北 中山","중산","클룩 예약 · 한국어 가능 · 믹스(발30+전신60) 9만"],
+  ["Relax 33 Massage Spa","Relax 33 Massage Spa and Lounge Taipei","중산","클룩 예약 · 한국어 가능 · 아로마 100분 12만"],
+  ["Royal Paris 皇家巴黎","皇家巴黎成都會館 台北","시먼딩","클룩 예약 · 현금만 · 오일스파+발 65분 4.5만 · DAY 2"],
+  ["北門Massage","北門Massage 台北 中山","중산","인스타그램 예약 · 발 60분 3.7만 · 발30+반신35 4.1만"],
+  ["沐禾軒足體養生會館","沐禾軒足體養生會館 台北","중산","클룩 예약 · 발50+상반신40 5만 · 전신지압 80분 5만 · DAY 1"],
+  ["不老松足湯 新生行館","不老松足湯 新生行館","중산","페이스북 예약 · 족욕 후 발마사지를 받는 족욕(足湯) 전문 체인"]
+];
+const url = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const item = (n,q,loc,p,star) => `<div class="item"><div class="nm"><a class="mp" data-q="${esc(q)}">${esc(n)}</a>${star?'<span class="star">PICK</span>':''}${loc?`<span class="loc">${esc(loc)}</span>`:''}</div><p>${esc(p)}</p></div>`;
+document.getElementById("foodList").innerHTML = FOOD.map(g =>
+  `<div class="grp"><h3>${g.h}</h3>${g.items.map(i=>item(...i)).join("")}</div>`).join("");
+document.getElementById("massageList").innerHTML = `<div class="grp">${MASSAGE.map(i=>item(...i)).join("")}</div>`;
+document.querySelectorAll("a.mp[data-q]").forEach(a => { a.href = url(a.dataset.q); a.target = "_blank"; a.rel = "noopener"; });
+
+const tabs = document.querySelectorAll(".tab");
+function showDay(d){
+  tabs.forEach(t => t.classList.toggle("on", t.dataset.d === d));
+  document.querySelectorAll(".day").forEach(x => x.classList.toggle("on", x.id === "d"+d));
+}
+tabs.forEach(t => t.addEventListener("click", () => showDay(t.dataset.d)));
+// 여행 당일엔 해당 날짜 탭 자동 선택
+const now = new Date(), m = now.getMonth()+1, dd = now.getDate();
+if (now.getFullYear()===2026 && m===12 && dd>=18 && dd<=20) showDay(String(dd-17));
+</script>
+</body>
+</html>
