@@ -96,6 +96,23 @@ nav.bn{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,249,.96);b
 nav.bn .in{max-width:520px;margin:0 auto;display:flex}
 nav.bn a{flex:1;text-align:center;text-decoration:none;font-size:11px;color:var(--sub);padding:4px 0}
 nav.bn a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
+
+/* 큰 글씨 */
+body{font-size:17px;line-height:1.65}
+.hero h1{font-size:36px}.hero p{font-size:17px}.kicker{font-size:13px}.chip{font-size:14px;padding:5px 11px}
+.box h4{font-size:13.5px}.box b{font-size:17px}.box small{font-size:14.5px}
+.sec-h h2{font-size:25px}.sec-h span{font-size:14px}
+.tab{font-size:14.5px;padding:10px 4px}.tab b{font-size:17px}
+.day-title{font-size:15.5px}
+.time{font-size:14.5px}.ttl{font-size:19px}.desc{font-size:16px}.tag{font-size:13px;padding:3px 9px}
+.alt{font-size:15px}.card{padding:14px 16px}
+.grp h3{font-size:17px}.item{padding:12px 14px}.item .nm{font-size:17.5px}.item .nm .loc{font-size:13.5px}.item p{font-size:15px}
+.star{font-size:11.5px}
+table{font-size:15.5px}th{font-size:14px}
+.tip{font-size:15.5px}.tip b{font-size:16.5px}
+.foot{font-size:13.5px}
+nav.bn a{font-size:13px}nav.bn a i{font-size:23px}
+.mp:after{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -112,7 +129,7 @@ nav.bn a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
   </svg>
   <div class="kicker">TAIPEI · 2026</div>
   <h1>타이베이<br>2박 3일</h1>
-  <p>12월 18일(금) – 20일(일) · 50대 남자 넷</p>
+  <p>12월 18일(금) – 20일(일)</p>
   <div class="chips">
     <span class="chip">🥟 딘타이펑</span><span class="chip">🏛 고궁박물관</span>
     <span class="chip">🏮 스펀·지우펀</span><span class="chip">🍜 우육면 투어</span><span class="chip">🥃 카발란</span>
@@ -120,8 +137,8 @@ nav.bn a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
 </header>
 
 <div class="info">
-  <div class="box"><h4>가는 편 · 아시아나</h4><b>12/18 08:00 → 09:50</b><small>인천 → 타오위안</small></div>
-  <div class="box"><h4>오는 편 · 아시아나</h4><b>12/20 17:05 → 20:30</b><small>타오위안 → 인천</small></div>
+  <div class="box"><h4>가는 편 · 아시아나</h4><b>OZ711</b><b>12/18 08:00 → 09:50</b><small>인천 T2 → 타오위안</small></div>
+  <div class="box"><h4>오는 편 · 아시아나</h4><b>OZ714</b><b>12/20 17:05 → 20:30</b><small>타오위안 → 인천 T2</small></div>
   <div class="box full"><h4>숙소 · 2박 트윈 · 조식 포함</h4>
     <b><a class="mp" data-q="amba Taipei Ximending 西門町意舍">암바 타이베이 시먼딩</a></b>
     <small>시먼딩 중심 · 평점 9.2 · 체크인 15:00 전에도 짐 보관 가능</small></div>
@@ -143,8 +160,8 @@ nav.bn a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
     <div class="day-title">우육면 → 고궁박물관 → 신예 → 발마사지</div>
     <div class="tl">
       <div class="ev"><div class="card"><div class="time">08:00 – 09:50</div>
-        <div class="ttl">인천 출발 → <a class="mp" data-q="桃園國際機場">타오위안 공항</a></div>
-        <div class="desc">입국심사 후 이지카드(悠遊卡) 구매·충전</div></div></div>
+        <div class="ttl">OZ711 인천 출발 → <a class="mp" data-q="桃園國際機場">타오위안 공항</a></div>
+        <div class="desc">인천공항 제2터미널(T2) 출발. 입국심사 후 이지카드(悠遊卡) 구매·충전</div></div></div>
       <div class="ev move"><div class="card"><div class="time">10:40 – 11:30</div>
         <div class="desc">공항철도 직달차(보라색) → <a class="mp" data-q="台北車站">타이베이역</a> 약 40분 → MRT 블루라인 1정거장 시먼역, 4인이면 택시도 편함</div></div></div>
       <div class="ev"><div class="card"><div class="time">11:30</div>
@@ -257,7 +274,7 @@ nav.bn a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
       <div class="ev move"><div class="card"><div class="time">13:40 – 14:40</div>
         <div class="desc"><a class="mp" data-q="台北車站 機場捷運">타이베이역 공항철도</a> 직달차 → 타오위안 공항 (약 40분). 4인 짐이 많으면 호텔에서 택시 (약 50분)</div></div></div>
       <div class="ev"><div class="card"><div class="time">17:05 → 20:30</div>
-        <div class="ttl">타오위안 출발 → 인천 도착</div>
+        <div class="ttl">OZ714 타오위안 출발 → 인천 T2 도착</div>
         <div class="desc">출발 2시간 전 체크인. 남은 동전은 면세점에서 사용</div></div></div>
     </div>
   </div>
@@ -298,6 +315,24 @@ nav.bn a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
   <div class="sec-h"><h2>여행 팁</h2></div>
   <div class="tip"><b>🌦 12월 날씨</b>타이베이 15~20℃, 지우펀은 더 쌀쌀하고 비가 잦아요. 얇은 패딩·바람막이와 접이식 우산 챙기기</div>
   <div class="tip"><b>💳 이지카드 悠遊卡</b>MRT·버스·편의점 결제 모두 가능. 공항에서 1인 1장, NT$500 정도 충전</div>
+  <div class="tip" id="fx"><b>💱 환율 · 대만달러(NT$)</b>
+    <div style="font-size:15px;margin-bottom:8px">NT$1 ≈ <b style="display:inline;font-size:17px;color:var(--red-d)">40.7원</b> <span style="color:var(--sub)">(2026.11.10 기준)</span><br>
+    👉 간단 계산: <b style="display:inline">가격 × 40</b> 하면 대충 원화예요</div>
+    <table style="margin-bottom:10px">
+      <tr><th>대만달러</th><th>원화 (약)</th><th>예시</th></tr>
+      <tr><td class="n">NT$100</td><td>4,100원</td><td>버블티, 우육면 반 그릇</td></tr>
+      <tr><td class="n">NT$250</td><td>10,200원</td><td>천등 4색, 우육면 한 그릇</td></tr>
+      <tr><td class="n">NT$500</td><td>20,400원</td><td>이지카드 충전</td></tr>
+      <tr><td class="n">NT$1,000</td><td>40,700원</td><td>발마사지 60분</td></tr>
+      <tr><td class="n">NT$5,000</td><td>203,500원</td><td>1인 환전 권장액</td></tr>
+    </table>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span>NT$</span>
+      <input id="ntd" type="number" inputmode="decimal" placeholder="금액 입력" style="flex:1;min-width:110px;font:inherit;font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff">
+      <span>= <b id="krw" style="display:inline;font-size:19px;color:var(--red-d)">0원</b></span>
+    </div>
+    <div style="font-size:13.5px;color:var(--sub);margin-top:8px">환율은 매일 바뀌니 출발 전 은행 앱에서 확인하세요. 실제 환전할 때는 수수료가 붙어 이보다 조금 비싸요.</div>
+  </div>
   <div class="tip"><b>💵 현금</b>마사지(Royal Paris), 야시장, 양주 할인은 현금. 1인 NT$5,000~8,000 정도 환전 권장</div>
   <div class="tip"><b>🚕 이동</b>4명이면 택시가 MRT와 비용 차이 거의 없음. Uber도 잘 잡혀요</div>
   <div class="tip"><b>📅 미리 예약할 것</b>신예(금 18:00) · 택시투어(토 12:00 픽업, SUV/밴) · 발마사지(금 20:00) · 고궁박물관 입장권</div>
@@ -358,6 +393,8 @@ document.getElementById("foodList").innerHTML = FOOD.map(g =>
 document.getElementById("massageList").innerHTML = `<div class="grp">${MASSAGE.map(i=>item(...i)).join("")}</div>`;
 document.querySelectorAll("a.mp[data-q]").forEach(a => { a.href = url(a.dataset.q); a.target = "_blank"; a.rel = "noopener"; });
 
+const RATE = 40.7, ntd = document.getElementById("ntd"), krw = document.getElementById("krw");
+ntd.addEventListener("input", () => { const v = parseFloat(ntd.value)||0; krw.textContent = (Math.round(v*RATE/10)*10).toLocaleString("ko-KR") + "원"; });
 const tabs = document.querySelectorAll(".tab");
 function showDay(d){
   tabs.forEach(t => t.classList.toggle("on", t.dataset.d === d));
