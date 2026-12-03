@@ -139,11 +139,13 @@ nav.bn a{font-size:13px}nav.bn a i{font-size:23px}
 <div class="info">
   <div class="box"><h4>가는 편 · 아시아나</h4><b>OZ711</b><b>12/18 08:00 → 09:50</b><small>인천 T2 → 타오위안</small></div>
   <div class="box"><h4>오는 편 · 아시아나</h4><b>OZ714</b><b>12/20 17:05 → 20:30</b><small>타오위안 → 인천 T2</small></div>
-  <div class="box full"><h4>숙소 · 2박 트윈 · 조식 포함</h4>
-    <b><a class="mp" data-q="amba Taipei Ximending 西門町意舍">암바 타이베이 시먼딩</a></b>
-    <small>시먼딩 중심 · 평점 9.2 · 체크인 15:00 전에도 짐 보관 가능</small></div>
+  <div class="box full"><h4>숙소 · 2박 · 조식 포함</h4>
+    <b><a class="mp" data-q="捷絲旅 台北西門館 Just Sleep Ximending">저스트 슬립 시먼딩 捷絲旅 台北西門館</a></b>
+    <small>台北市 中華路一段 41號 5F · MRT 시먼역 6번 출구 도보 1분 · 1층 세븐일레븐</small>
+    <small>체크인 15:00 / 체크아웃 11:00 · 체크인 전·체크아웃 후 짐 보관 가능</small>
+    <small><a class="mp" href="https://www.justsleephotels.com/ximending/tw" target="_blank" rel="noopener" data-nomap="1">호텔 홈페이지</a></small></div>
   <div class="box full"><h4>예약 · 비용</h4>
-    <small>항공 63만 (참좋은여행) · 숙소 52만 (2박/트윈·조식)</small></div>
+    <small>항공 63만 (참좋은여행)</small></div>
 </div>
 
 <!-- ================= 일정 ================= -->
@@ -165,7 +167,7 @@ nav.bn a{font-size:13px}nav.bn a i{font-size:23px}
       <div class="ev move"><div class="card"><div class="time">10:40 – 11:30</div>
         <div class="desc">공항철도 직달차(보라색) → <a class="mp" data-q="台北車站">타이베이역</a> 약 40분 → MRT 블루라인 1정거장 시먼역, 4인이면 택시도 편함</div></div></div>
       <div class="ev"><div class="card"><div class="time">11:30</div>
-        <div class="ttl"><a class="mp" data-q="amba Taipei Ximending 西門町意舍">호텔</a> 짐 맡기기</div></div></div>
+        <div class="ttl"><a class="mp" data-q="捷絲旅 台北西門館 Just Sleep Ximending">호텔(저스트 슬립)</a> 짐 맡기기</div></div></div>
       <div class="ev"><div class="card"><div class="time">12:00</div>
         <div class="ttl"><a class="mp" data-q="阿宗麵線 西門町">아종면선 阿宗麵線</a></div>
         <div class="desc">곱창 국수, 서서 먹는 맛집. 한 컵씩 가볍게 맛보기</div>
@@ -407,7 +409,7 @@ const item = (n,q,loc,p,star) => `<div class="item"><div class="nm"><a class="mp
 document.getElementById("foodList").innerHTML = FOOD.map(g =>
   `<div class="grp"><h3>${g.h}</h3>${g.items.map(i=>item(...i)).join("")}</div>`).join("");
 document.getElementById("massageList").innerHTML = `<div class="grp">${MASSAGE.map(i=>item(...i)).join("")}</div>`;
-document.querySelectorAll("a.mp[data-q]").forEach(a => { a.href = url(a.dataset.q); a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("a.mp[data-q]:not([data-nomap])").forEach(a => { a.href = url(a.dataset.q); a.target = "_blank"; a.rel = "noopener"; });
 
 const RATE = 40.7, ntd = document.getElementById("ntd"), krw = document.getElementById("krw");
 ntd.addEventListener("input", () => { const v = parseFloat(ntd.value)||0; krw.textContent = (Math.round(v*RATE/10)*10).toLocaleString("ko-KR") + "원"; });
